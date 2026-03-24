@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator DB</title>
+
+<style>
+body {
+  background: #0f172a;
+  font-family: Arial;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+input {
+  width: 250px;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #22c55e;
+  color: white;
+}
+
+.copy-btn {
+  background: #3b82f6;
+}
+
+.card {
+  background: #1e293b;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  width: 300px;
+  white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<h3>Input Data</h3>
+
+<input type="text" id="db" placeholder="DB (contoh: 1-10)">
+<input type="text" id="team" placeholder="Team">
+
+<button onclick="generate()">Generate</button>
+<button class="copy-btn" onclick="copyText()">Copy</button>
+
+<div class="card" id="hasil" style="display:none;"></div>
+
+<script>
+let hasilText = "";
+
+// UID tetap (auto)
+const UID_DEFAULT = "041892705338";
+
+function generate(){
+  let db = document.getElementById("db").value;
+  let team = document.getElementById("team").value;
+
+  hasilText = `━━━━━━━━━━━━━━━━━━
+📊 DATA DB
+━━━━━━━━━━━━━━━━━━
+📅 DB : ${db}
+🆔 UID : ${UID_DEFAULT}
+👥 Team : ${team}
+━━━━━━━━━━━━━━━━━━`;
+
+  document.getElementById("hasil").style.display = "block";
+  document.getElementById("hasil").innerText = hasilText;
+}
+
+function copyText(){
+  if(!hasilText){
+    alert("Generate dulu!");
+    return;
+  }
+
+  navigator.clipboard.writeText(hasilText);
+  alert("Berhasil di-copy!");
+}
+</script>
+
+</body>
+</html>
